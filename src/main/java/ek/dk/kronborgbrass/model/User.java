@@ -17,9 +17,9 @@ public class User {
     @Column(nullable = false)
     private String password;
 
-    private boolean isAdmin;
+    private Boolean isAdmin;
 
-    public User(long id, String username, String password, boolean isAdmin) {
+    public User(long id, String username, String password, Boolean isAdmin) {
         this.id = id;
         this.username = username;
         this.password = password;
@@ -41,7 +41,7 @@ public class User {
         return password;
     }
 
-    public boolean getIsAdmin() {
+    public Boolean getIsAdmin() {
         return isAdmin;
     }
 }

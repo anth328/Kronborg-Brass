@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log ind</title>
+
+</head>
+<body>
+<h1>Log ind</h1>
+<form id="loginForm">
+    <label for="username">Brugernavn</label>
+    <input id="username" name="username" autocomplete="username">
+    <label for="password">Adgangskode</label>
+    <input id="password" name="password" type="password" autocomplete="current-password">
+    <p id="fejl" role="alert"></p>
+    <button type="submit">Log ind</button>
+</form>
+
+<script>
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fejl = document.getElementById("fejl");
+        fejl.textContent = "";
+
+        const response = await fetch("/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                username: document.getElementById("username").value,
+                password: document.getElementById("password").value
+            })
+        });
+
+        if (response.ok) {
+            const user = await response.json();
+            // TODO: send videre til admin-siden når den findes
+            fejl.style.color = "green";
+            fejl.textContent = "Logget ind som " + user.username + (user.isAdmin ? " (admin)" : "");
+        } else {
+            const problem = await response.json();
+            fejl.style.color = "#b00020";
+            fejl.textContent = problem.detail || "Noget gik galt. Prøv igen.";
+        }
+    });
+</script>
+</body>
+</html>
