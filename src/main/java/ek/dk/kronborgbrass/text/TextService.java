@@ -4,7 +4,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class TextService {
@@ -20,7 +19,7 @@ public class TextService {
         return textRepo.findAll();
     }
 
-    public Optional<Text> findById(AtomicLong id) {
+    public Optional<Text> findById(Long id) {
         return textRepo.findById(id);
     }
 
@@ -34,7 +33,7 @@ public class TextService {
     }
 
     // Update
-    public Optional<Text> update(Text newText, AtomicLong id) {
+    public Optional<Text> update(Text newText, Long id) {
         Optional<Text> existingText = textRepo.findById(id);
 
         if (existingText.isEmpty()) {
@@ -42,13 +41,16 @@ public class TextService {
         }
 
         Text text = existingText.get();
+
+        text.setTitle(newText.getTitle());
         text.setText(newText.getText());
+        text.setTextType(newText.getTextType());
 
         return Optional.of(textRepo.save(text));
     }
 
     // Delete
-    public Optional<Text> deleteById(AtomicLong id) {
+    public Optional<Text> deleteById(Long id) {
         Optional<Text> existingText = textRepo.findById(id);
 
         if (existingText.isEmpty()) {

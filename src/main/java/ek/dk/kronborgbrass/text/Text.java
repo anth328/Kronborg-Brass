@@ -1,17 +1,19 @@
 package ek.dk.kronborgbrass.text;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.persistence.*;
 
-import java.util.concurrent.atomic.AtomicLong;
-
 @Entity
+@JsonPropertyOrder
 public class Text {
 
     @Id
     @GeneratedValue
-    private AtomicLong id;
+    private Long id;
 
     private String title;
+
+    @Column(columnDefinition = "TEXT")
     private String text;
 
     /// Her er til når vores image class er er klar!!!
@@ -23,25 +25,25 @@ public class Text {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private TextType type;
+    private TextType textType;
 
     // Default
     protected Text() {}
 
     // Con
-    public Text(AtomicLong id, String title, String text, TextType type) {
+    public Text(Long id, String title, String text, TextType textType) {
         this.id = id;
         this.title = title;
         this.text = text;
-        this.type = type;
+        this.textType = textType;
     }
 
     // Getters & Setters
-    public AtomicLong getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(AtomicLong id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -61,12 +63,12 @@ public class Text {
         this.text = text;
     }
 
-    public TextType getType() {
-        return type;
+    public TextType getTextType() {
+        return textType;
     }
 
-    public void setType(TextType type) {
-        this.type = type;
+    public void setTextType(TextType textType) {
+        this.textType = textType;
     }
 
     // ToString

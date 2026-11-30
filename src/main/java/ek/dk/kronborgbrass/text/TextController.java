@@ -5,7 +5,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
 
 @RestController
 @RequestMapping("api/texts")
@@ -35,7 +34,7 @@ public class TextController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Text> getById(@PathVariable AtomicLong id) {
+    public ResponseEntity<Text> getById(@PathVariable Long id) {
         return ResponseEntity.of(textService.findById(id));
     }
 
@@ -49,7 +48,7 @@ public class TextController {
     // Put Mapping
     @PutMapping("/{id}")
     public ResponseEntity<Text> update(
-            @PathVariable AtomicLong id,
+            @PathVariable Long id,
             @RequestBody Text text) {
 
         return ResponseEntity.of(textService.update(text, id));
@@ -57,7 +56,7 @@ public class TextController {
 
     //Delete Mapping
     @DeleteMapping("/{id}")
-    public ResponseEntity<Text> delete(@PathVariable AtomicLong id) {
+    public ResponseEntity<Text> delete(@PathVariable Long id) {
         return ResponseEntity.of(textService.deleteById(id));
     }
 
