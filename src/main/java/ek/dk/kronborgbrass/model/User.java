@@ -1,5 +1,6 @@
 package ek.dk.kronborgbrass.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.persistence.*;
 
@@ -17,9 +18,9 @@ public class User {
     @Column(nullable = false)
     private String password;
 
-    private Boolean isAdmin;
+    private boolean isAdmin;
 
-    public User(long id, String username, String password, Boolean isAdmin) {
+    public User(long id, String username, String password, boolean isAdmin) {
         this.id = id;
         this.username = username;
         this.password = password;
@@ -41,7 +42,7 @@ public class User {
         return password;
     }
 
-    public Boolean getIsAdmin() {
+    public boolean getIsAdmin() {
         return isAdmin;
     }
 }
