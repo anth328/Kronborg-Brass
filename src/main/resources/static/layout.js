@@ -1,0 +1,10 @@
+async function loadPartial(selector, url) {
+    const target = document.querySelector(selector);
+    if (!target) return;
+    const response = await fetch(url);
+    if (response.ok) {
+        target.innerHTML = await response.text();
+    }
+}
+
+loadPartial("#site-footer", "/footer.html");
