@@ -1,5 +1,8 @@
 package ek.dk.kronborgbrass.concert;
 
+import java.time.LocalDate;
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 @Service
@@ -24,5 +27,34 @@ public class ConcertService {
         );
         return concertRepo.save(concert);
     }
+
+// Hent kommende offentlige koncerter
+    public List<ConcertPublicDto> getUpcomingConcerts() {
+
+        List<Concert> concerts =
+                concertRepo.findByConcertTypeAndDateGreaterThanEqualOrderByDateAscTimeAsc(
+                        ConcertType.CONCERT,
+                        LocalDate.now()
+                );
+
+        return concerts.stream()
+                .map(concert -> new ConcertPublicDto(
+                        concert.getId(),
+                        concert.getTitle(),
+                        concert.getDate(),
+                        concert.getTime(),
+                        concert.getLocation(),
+                        concert.getDescription(),
+                        concert.getConcertType(),
+                        concert.getFacebookEventUrl()
+                ))
+                .toList();
+    }
+
+
+
+
+
+
 
 }
