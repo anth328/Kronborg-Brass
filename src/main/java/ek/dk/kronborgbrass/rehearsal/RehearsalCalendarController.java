@@ -1,4 +1,4 @@
-package ek.dk.kronborgbrass.controller;
+package ek.dk.kronborgbrass.rehearsal;
 
 import java.util.List;
 
@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import ek.dk.kronborgbrass.concert.ConcertMemberDto;
-import ek.dk.kronborgbrass.service.RehearsalCalendarService;
 
 @RestController
 @RequestMapping("/api/concerts")

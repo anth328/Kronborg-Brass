@@ -1,4 +1,4 @@
-package ek.dk.kronborgbrass.service;
+package ek.dk.kronborgbrass.rehearsal;
 
 import java.time.LocalDate;
 import java.util.List;
