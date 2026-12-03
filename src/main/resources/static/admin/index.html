@@ -14,7 +14,7 @@
 
 <script src="/auth.js"></script>
 <script>
-    hentBruger().then(user => {
+    getUser().then(user => {
         if (user) {
             document.getElementById("velkomst").textContent = "Logget ind som " + user.username + ".";
         } else {
@@ -22,7 +22,7 @@
         }
     });
 
-    document.getElementById("logoutButton").addEventListener("click", logUd);
+    document.getElementById("logoutButton").addEventListener("click", logout);
 </script>
 </body>
 </html>

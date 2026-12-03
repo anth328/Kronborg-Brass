@@ -25,6 +25,9 @@
     <button id="logoutButton">Log ud</button>
 </section>
 
+
+<script src="/auth.js"></script>
+
 <script>
     const loginView = document.getElementById("loginView");
     const loggedInView = document.getElementById("loggedInView");
@@ -63,9 +66,7 @@
             document.getElementById("password").value = "";
             const user = await (await fetch("/me")).json();
             showLoggedIn(user);
-        } else {
-            const data = await response.json();
-            fejl.textContent = data.detail || "Noget gik galt. Prøv igen.";
+            await updateAuthLink();
         }
     });
 
