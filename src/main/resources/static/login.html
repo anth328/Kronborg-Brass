@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log ind</title>
+</head>
+<body>
+
+<section id="loginView">
+    <h1>Log ind</h1>
+    <form id="loginForm">
+        <label for="username">Brugernavn</label>
+        <input id="username" autocomplete="username">
+        <label for="password">Adgangskode</label>
+        <input id="password" type="password" autocomplete="current-password">
+        <p id="fejl" role="alert"></p>
+        <button type="submit">Log ind</button>
+    </form>
+</section>
+
+<section id="loggedInView" hidden>
+    <h1>Velkommen</h1>
+    <p id="velkomst"></p>
+    <button id="logoutButton">Log ud</button>
+</section>
+
+<script>
+    const loginView = document.getElementById("loginView");
+    const loggedInView = document.getElementById("loggedInView");
+    const fejl = document.getElementById("fejl");
+
+    function showLoggedIn(user) {
+        document.getElementById("velkomst").textContent =
+            "Du er logget ind som " + user.username + (user.isAdmin ? " (administrator)" : "") + ".";
+        loginView.hidden = true;
+        loggedInView.hidden = false;
+    }
+
+    function showLogin() {
+        loggedInView.hidden = true;
+        loginView.hidden = false;
+    }
+
+    // Er man allerede logget ind?
+    fetch("/me")
+        .then(response => response.ok ? response.json() : null)
+        .then(user => user && showLoggedIn(user));
+
+    document.getElementById("loginForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        fejl.textContent = "";
+
+        const response = await fetch("/login", {
+            method: "POST",
+            body: new URLSearchParams({
+                username: document.getElementById("username").value,
+                password: document.getElementById("password").value
+            })
+        });
+
+        if (response.ok) {
+            document.getElementById("password").value = "";
+            const user = await (await fetch("/me")).json();
+            showLoggedIn(user);
+        } else {
+            const data = await response.json();
+            fejl.textContent = data.detail || "Noget gik galt. Prøv igen.";
+        }
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+        await fetch("/logout", { method: "POST" });
+        showLogin();
+    });
+</script>
+</body>
+</html>

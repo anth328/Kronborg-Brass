@@ -7,4 +7,5 @@ async function loadPartial(selector, url) {
     }
 }
 
-loadPartial("#site-footer", "/footer.html");
+loadPartial("#site-header", "/generative/header.html");
+loadPartial("#site-footer", "/generative/footer.html");
