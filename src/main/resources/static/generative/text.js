@@ -2,7 +2,17 @@ const API_BASE_URL = window.location.port === "5500"
     ? "http://localhost:8080"
     : "";
 
-export async function fetchTexts(textType) {
+export async function loadText(textType) {
+    const texts = await fetchTexts(textType);
+
+    texts.sort((a, b) => a.displayOrder - b.displayOrder);
+
+    for (const text of texts) {
+        renderText(text);
+    }
+}
+
+async function fetchTexts(textType) {
     const response = await fetch(
         `${API_BASE_URL}/api/texts?textType=${textType}`
     );
@@ -14,12 +24,23 @@ export async function fetchTexts(textType) {
     return await response.json();
 }
 
-export function renderText(selector, text) {
-    if (!selector) return;
+function renderText(text) {
+    const section = document.getElementById(sectionFinder(text));
 
-    const section = document.querySelector(selector);
     if (!section) return;
 
-    section.querySelector("h2").textContent = text.title;
-    section.querySelector("p").textContent = text.text;
+    const article = document.createElement("article");
+    const title = document.createElement("h2");
+    const paragraph = document.createElement("p");
+
+    title.textContent = text.title;
+    paragraph.textContent = text.text;
+
+    article.append(title, paragraph);
+    section.append(article);
+}
+
+function sectionFinder(text) {
+    const textSection = text.textType + "-" + text.textSection;
+    return textSection.toLowerCase();
 }
