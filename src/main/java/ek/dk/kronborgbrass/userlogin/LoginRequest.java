@@ -1,4 +1,4 @@
-package ek.dk.kronborgbrass.dto;
+package ek.dk.kronborgbrass.userlogin;
 
 import jakarta.validation.constraints.NotBlank;
 

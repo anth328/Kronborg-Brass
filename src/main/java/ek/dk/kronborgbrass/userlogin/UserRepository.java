@@ -1,6 +1,5 @@
-package ek.dk.kronborgbrass.repository;
+package ek.dk.kronborgbrass.userlogin;
 
-import ek.dk.kronborgbrass.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
