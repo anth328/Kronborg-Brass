@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Opret begivenhed</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="site-header"></div>
+
+    <main class="container">
+      <h1>Opret begivenhed</h1>
+      <form id="event-form" novalidate>
+        <label for="title">Titel</label>
+        <input type="text" id="title" name="title" required />
+        <label for="date">Dato</label>
+        <input type="date" id="date" name="date" required />
+
+        <label for="time">Tidspunkt</label>
+        <input type="time" id="time" name="time" required />
+
+        <label for="location">Sted</label>
+        <input type="text" id="location" name="location" required />
+
+        <label for="description">Beskrivelse</label>
+        <textarea id="description" name="description" rows="4"></textarea>
+        <label for="concertType">Type</label>
+        <select id="concertType" name="concertType" required>
+          <option value="CONCERT">Koncert</option>
+          <option value="REHEARSAL">Øvedag</option>
+        </select>
+
+        <label for="facebookEventUrl"
+          >Link til Facebook-begivenhed (valgfri)</label
+        >
+        <input type="url" id="facebookEventUrl" name="facebookEventUrl" />
+
+        <label for="memberInfo">Information kun til medlemmer (valgfri)</label>
+        <textarea id="memberInfo" name="memberInfo" rows="4"></textarea>
+
+        <button type="submit" class="button">Opret begivenhed</button>
+
+        <p id="form-message" role="status"></p>
+      </form>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="/generative/layout.js"></script>
+    <script src="/admin/admin-events.js"></script>
+  </body>
+</html>
