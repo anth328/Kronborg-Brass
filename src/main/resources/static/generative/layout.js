@@ -9,6 +9,13 @@ async function loadPartial(selector, url) {
   }
 }
 
+async function showMemberLink() {
+  const response = await fetch("/me");
+  if (!response.ok) return;
+  const link = document.getElementById("member-link");
+  if (link) link.hidden = false;
+}
+
 async function loadLayout() {
   await Promise.all([
     loadPartial("#site-header", "/generative/header.html"),
@@ -18,8 +25,8 @@ async function loadLayout() {
   await showMemberLink();
 
   // Opdater login-linket, når headeren er indlæst
-  if (typeof updateAuthLink === "function") {
-    await updateAuthLink();
+  if (typeof initAuthLink === "function") {
+    await initAuthLink();
   }
 }
 
