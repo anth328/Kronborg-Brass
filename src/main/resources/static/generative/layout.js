@@ -16,8 +16,8 @@ async function loadLayout() {
     ]);
 
     // Opdater login-linket, når headeren er indlæst
-    if (typeof updateAuthLink === "function") {
-        await updateAuthLink();
+    if (typeof initAuthLink === "function") {
+        await initAuthLink();
     }
 }
 
