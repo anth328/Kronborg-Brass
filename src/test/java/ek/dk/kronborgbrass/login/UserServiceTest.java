@@ -1,8 +1,8 @@
 package ek.dk.kronborgbrass.login;
 
-import ek.dk.kronborgbrass.model.User;
-import ek.dk.kronborgbrass.repository.UserRepository;
-import ek.dk.kronborgbrass.service.UserService;
+import ek.dk.kronborgbrass.userlogin.User;
+import ek.dk.kronborgbrass.userlogin.UserRepository;
+import ek.dk.kronborgbrass.userlogin.UserService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

@@ -13,16 +13,6 @@
 <button id="logoutButton" type="button">Log ud</button>
 
 <script src="/auth.js"></script>
-<script>
-    getUser().then(user => {
-        if (user) {
-            document.getElementById("velkomst").textContent = "Logget ind som " + user.username + ".";
-        } else {
-            window.location.href = "/login.html";
-        }
-    });
-
-    document.getElementById("logoutButton").addEventListener("click", logout);
-</script>
+<script>initProtectedPage();</script>
 </body>
 </html>

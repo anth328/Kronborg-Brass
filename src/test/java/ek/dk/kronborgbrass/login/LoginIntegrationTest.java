@@ -1,7 +1,7 @@
 package ek.dk.kronborgbrass.login;
 
-import ek.dk.kronborgbrass.model.User;
-import ek.dk.kronborgbrass.repository.UserRepository;
+import ek.dk.kronborgbrass.userlogin.User;
+import ek.dk.kronborgbrass.userlogin.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

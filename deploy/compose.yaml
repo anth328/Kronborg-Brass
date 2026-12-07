@@ -7,6 +7,9 @@ services:
       MYSQL_HOST: mysql
       MYSQL_PORT: 3306
       TZ: Europe/Copenhagen
+      APP_UPLOAD_DIR: /uploads
+    volumes:
+      - uploads_data:/uploads
     depends_on:
       mysql:
         condition: service_healthy
@@ -43,3 +46,4 @@ volumes:
   mysql_data:
   caddy_data:
   caddy_config:
+  uploads_data:

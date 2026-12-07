@@ -1,6 +1,5 @@
-package ek.dk.kronborgbrass.model;
+package ek.dk.kronborgbrass.userlogin;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.persistence.*;
 
