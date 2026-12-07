@@ -26,6 +26,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/concerts").hasRole("ADMIN")
+                        .requestMatchers("/api/concerts/rehearsals/**").authenticated()
                         .requestMatchers("/medlem/**").authenticated()
                         .requestMatchers("/me").authenticated()
                         .anyRequest().permitAll())
