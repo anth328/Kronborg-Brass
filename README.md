@@ -49,15 +49,17 @@ Planned but **outside current scope**: sheet music, mailing list, contact/bookin
 ## Project structure
 
 ```
-kronborg-brass/
+Kronborg-Brass/
+├── .github/workflows/   # CI/CD pipelines
+├── deploy/              # Deployment configuration
 ├── src/
-│   ├── main/java/ek/dk/kronborgbrass/   # controller, model, service, repository
-│   ├── main/resources/                  # application.properties, static files
-│   └── test/                            # tests
-├── .github/workflows/ci.yml             # CI pipeline
-├── docker-compose.yaml                  # App + MySQL
-├── .env.example                         # Template for local environment variables
-└── pom.xml
+│   ├── main/
+│   │   ├── java/        # Spring Boot application
+│   │   └── resources/   # Configuration and static frontend
+│   └── test/            # Tests
+├── docker-compose.yaml
+├── pom.xml
+└── README.md
 ```
 
 ## Getting started
