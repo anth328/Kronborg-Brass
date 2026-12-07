@@ -1,18 +1,24 @@
 async function loadPartial(selector, url) {
     const target = document.querySelector(selector);
     if (!target) return;
+
     const response = await fetch(url);
+
     if (response.ok) {
         target.innerHTML = await response.text();
     }
 }
 
-loadPartial("#site-header", "/generative/header.html").then(showMemberLink);
-loadPartial("#site-footer", "/generative/footer.html");
+async function loadLayout() {
+    await Promise.all([
+        loadPartial("#site-header", "/generative/header.html"),
+        loadPartial("#site-footer", "/generative/footer.html")
+    ]);
 
-async function showMemberLink() {
-    const response = await fetch("/me");
-    if (!response.ok) return;
-    const link = document.getElementById("member-link");
-    if (link) link.hidden = false;
+    // Opdater login-linket, når headeren er indlæst
+    if (typeof updateAuthLink === "function") {
+        await updateAuthLink();
+    }
 }
+
+loadLayout();
