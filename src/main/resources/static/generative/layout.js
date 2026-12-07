@@ -7,5 +7,12 @@ async function loadPartial(selector, url) {
     }
 }
 
-loadPartial("#site-header", "/generative/header.html");
+loadPartial("#site-header", "/generative/header.html").then(showMemberLink);
 loadPartial("#site-footer", "/generative/footer.html");
+
+async function showMemberLink() {
+    const response = await fetch("/me");
+    if (!response.ok) return;
+    const link = document.getElementById("member-link");
+    if (link) link.hidden = false;
+}
