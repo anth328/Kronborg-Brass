@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Upload billeder</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="container">
+
+    <h1>Upload billeder</h1>
+
+    <p><a href="/admin.html">Tilbage til administration</a></p>
+
+    <form id="media-form" enctype="multipart/form-data">
+
+        <label for="title">Titel</label>
+        <input type="text" id="title" name="title" required>
+
+        <label for="file">Vælg billede</label>
+        <input
+            type="file"
+            id="file"
+            name="file"
+            accept="image/jpeg,image/png,image/gif,image/webp"
+            required
+        >
+
+        <p><small>Maksimal filstørrelse: 5 MB.</small></p>
+
+        <button type="submit" class="button">
+            Upload billede
+        </button>
+
+        <p id="form-message" role="status"></p>
+
+    </form>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/generative/layout.js"></script>
+<script src="/admin/admin-media.js"></script>
+
+</body>
+</html>
