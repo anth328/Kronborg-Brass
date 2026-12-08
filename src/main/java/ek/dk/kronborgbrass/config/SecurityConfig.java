@@ -28,6 +28,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/concerts").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/concerts").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/concerts/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/concerts/**").hasRole("ADMIN")
                         .requestMatchers("/api/concerts/rehearsals/**").authenticated()
                         .requestMatchers("/user/**").authenticated()
                         .requestMatchers("/me").authenticated()
