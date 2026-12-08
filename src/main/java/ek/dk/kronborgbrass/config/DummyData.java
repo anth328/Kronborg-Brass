@@ -1,7 +1,7 @@
 package ek.dk.kronborgbrass.config;
 
-import ek.dk.kronborgbrass.model.User;
-import ek.dk.kronborgbrass.repository.UserRepository;
+import ek.dk.kronborgbrass.userlogin.User;
+import ek.dk.kronborgbrass.userlogin.UserRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;

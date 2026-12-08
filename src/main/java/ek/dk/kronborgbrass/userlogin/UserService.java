@@ -1,6 +1,5 @@
-package ek.dk.kronborgbrass.service;
+package ek.dk.kronborgbrass.userlogin;
 
-import ek.dk.kronborgbrass.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;

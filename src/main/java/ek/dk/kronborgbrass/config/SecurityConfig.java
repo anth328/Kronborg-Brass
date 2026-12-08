@@ -7,13 +7,13 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.http.HttpMethod;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.security.config.Customizer;
 
 import java.io.IOException;
-import java.util.List;
 
 @Configuration
 public class SecurityConfig {
@@ -30,7 +30,9 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/medlem/**").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/concerts").hasRole("ADMIN")
+                        .requestMatchers("/api/concerts/rehearsals/**").authenticated()
+                        .requestMatchers("/user/**").authenticated()
                         .requestMatchers("/me").authenticated()
                         .anyRequest().permitAll())
                 .formLogin(form -> form
