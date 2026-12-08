@@ -14,6 +14,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.security.config.Customizer;
 
 import java.io.IOException;
+import java.util.List;
 
 @Configuration
 public class SecurityConfig {
@@ -34,6 +35,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/concerts/rehearsals/**").authenticated()
                         .requestMatchers("/user/**").authenticated()
                         .requestMatchers("/me").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/texts/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/texts/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/texts/**").hasRole("ADMIN")
                         .anyRequest().permitAll())
                 .formLogin(form -> form
                         .loginProcessingUrl("/login")

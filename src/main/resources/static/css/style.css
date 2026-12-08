@@ -347,3 +347,9 @@ textarea {
 main {
   flex: 1;
 }
+
+.editing {
+    outline: 2px dashed var(--primary-color);
+    border-radius: 4px;
+    cursor: text;
+}
