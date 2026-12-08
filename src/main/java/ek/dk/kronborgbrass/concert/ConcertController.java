@@ -51,4 +51,11 @@ public class ConcertController {
                 saved.getFacebookEventUrl(),
                 saved.getMemberInfo());
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        concertService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
 }
