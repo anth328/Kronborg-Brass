@@ -93,4 +93,15 @@ class ConcertManageTest {
                         .content(VALID_JSON))
                 .andExpect(status().isNotFound());
     }
+
+        @Test
+    @WithMockUser(username = "admin", roles = "ADMIN")
+    void admin_updatingWithoutTitle_isRejected() throws Exception {
+        String json = VALID_JSON.replace("\"title\": \"Sommerkoncert\",", "");
+
+        mockMvc.perform(put("/api/concerts/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isBadRequest());
+    }
 }
