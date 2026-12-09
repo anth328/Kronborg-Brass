@@ -1,7 +1,10 @@
 
 package ek.dk.kronborgbrass.contact;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class ContactService {
@@ -23,5 +26,15 @@ public class ContactService {
         );
 
         return contactRepository.save(contactMessage);
+    }
+
+    public List<ContactMessage> getAllContactMessages() {
+        //descending sortering, hvis samme tidsslætt navn først
+        Sort s = Sort.by(
+                Sort.Order.desc("sentAt"),
+                Sort.Order.asc("firstName")
+        );
+
+        return contactRepository.findAll(s);
     }
 }

@@ -9,13 +9,15 @@ form.addEventListener("submit", async (event) => {
     event.preventDefault();
     error.textContent = "";
 
-    const name = document.getElementById("name").value.trim();
+    const firstName = document.getElementById("firstName").value.trim();
+    const lastName = document.getElementById("lastName").value.trim();
     const email = document.getElementById("email").value.trim();
+    const title = document.getElementById("title").value.trim();
     const message = document.getElementById("message").value.trim();
 
     // Alle felter er påkrævet (trim fanger felter med kun mellemrum)
-    if (!name || !email || !message) {
-        error.textContent = "Udfyld navn, e-mail og besked.";
+    if (!firstName || !email || !title || !message) {
+        error.textContent = "Udfyld fornavn, e-mail, titel og besked.";
         return;
     }
 
@@ -29,8 +31,8 @@ form.addEventListener("submit", async (event) => {
     try {
         const response = await fetch(CONTACT_API, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name, email, message })
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({firstName, lastName, email, title, message})
         });
 
         if (response.ok) {

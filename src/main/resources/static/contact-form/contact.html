@@ -14,14 +14,20 @@
     <p>Skriv til orkestret, så vender vi tilbage hurtigst muligt.</p>
 
     <form id="contactForm" novalidate>
-        <label for="name">Navn</label>
-        <input id="name" name="name" type="text" autocomplete="name" required>
+        <label for="firstName">Fornavn</label>
+        <input id="firstName" name="firstName" type="text" autocomplete="firstName" required>
+
+        <label for="lastName">Efternavn</label>
+        <input id="lastName" name="lastName" type="text" autocomplete="lastName" required>
 
         <label for="email">E-mail</label>
         <input id="email" name="email" type="email" autocomplete="email" required>
 
+        <label for="title">Titel</label>
+        <input id="title" name="title" type="text" autocomplete="title" required>
+
         <label for="message">Besked</label>
-        <textarea id="message" name="message" rows="6" required></textarea>
+        <textarea id="message" name="message" rows="10" required></textarea>
 
         <p id="error" role="alert"></p>
         <button id="sendButton" class="button" type="submit">Send besked</button>

@@ -30,6 +30,11 @@ public class ContactMessage {
 
     private LocalDateTime sentAt;
 
+    @PrePersist
+    protected void onCreate() {
+        sentAt = LocalDateTime.now();
+    }
+
     public ContactMessage(long id, String firstName, String lastName, String email, String title, String message, LocalDateTime sentAt) {
         this.id = id;
         this.firstName = firstName;
