@@ -158,4 +158,40 @@ public class MediaService {
                     "Billedet kunne ikke gemmes");
         }
     }
+
+    public void deleteMedia(Long id) {
+
+    Media media = mediaRepo.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Billedet blev ikke fundet"));
+
+    String filename = media.getFilename();
+
+    if (filename == null ||
+            !filename.matches("[a-fA-F0-9-]+\\.(jpg|png|gif)")) {
+        throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Ugyldigt filnavn");
+    }
+
+    Path file = uploadDir.resolve(filename).normalize();
+
+    if (!file.startsWith(uploadDir)) {
+        throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Ugyldig filsti");
+    }
+
+    try {
+        Files.deleteIfExists(file);
+    } catch (IOException e) {
+        throw new ResponseStatusException(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "Billedfilen kunne ikke slettes");
+    }
+
+    mediaRepo.delete(media);
+}
+
 }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Upload billeder</title>
+    <title>Administrer billeder</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -12,33 +12,74 @@
 
 <main class="container">
 
-    <h1>Upload billeder</h1>
+    <h1>Administrer billeder</h1>
 
-    <p><a href="/admin.html">Tilbage til administration</a></p>
+    <p><a href="/admin/index.html">Tilbage til administration</a></p>
 
-    <form id="media-form" enctype="multipart/form-data">
+    <!--   -Upload-  -->
+    <section>
+        <h2>Upload nyt billede</h2>
 
-        <label for="title">Titel</label>
-        <input type="text" id="title" name="title" required>
+        <form id="media-form" enctype="multipart/form-data">
 
-        <label for="file">Vælg billede</label>
-        <input
-            type="file"
-            id="file"
-            name="file"
-            accept="image/jpeg,image/png,image/gif,image/webp"
-            required
-        >
+            <label for="title">Titel</label>
+            <input type="text" id="title" name="title" required>
 
-        <p><small>Maksimal filstørrelse: 5 MB.</small></p>
+            <label for="file">Vælg billede</label>
+            <input
+                type="file"
+                id="file"
+                name="file"
+                accept="image/jpeg,image/png,image/gif"
+                required
+            >
 
-        <button type="submit" class="button">
-            Upload billede
-        </button>
+            <p><small>Maksimal filstørrelse: 5 MB.</small></p>
 
-        <p id="form-message" role="status"></p>
+            <button type="submit" class="button">
+                Upload billede
+            </button>
 
-    </form>
+            <p id="form-message" role="status"></p>
+
+        </form>
+    </section>
+
+    <hr>
+
+    <!--  -Administrer eksisterende billeder-  -->
+    <section>
+        <h2>Administrer uploadede billeder</h2>
+
+        <label for="media-select">Vælg et billede</label>
+
+        <select id="media-select">
+            <option value="">Henter billeder...</option>
+        </select>
+
+        <div id="selected-media" hidden>
+
+            <h3 id="selected-title"></h3>
+
+            <img
+                id="selected-image"
+                alt="Valgt billede"
+                style="max-width: 100%; max-height: 350px; display: block; margin: 15px 0;"
+            >
+
+            <button
+                type="button"
+                id="delete-media"
+                class="button"
+            >
+                Slet billede
+            </button>
+
+        </div>
+
+        <p id="media-message" role="status"></p>
+
+    </section>
 
 </main>
 
