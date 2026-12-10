@@ -11,6 +11,10 @@ export async function loadText(textType) {
     for (const text of texts) {
         renderText(text, admin);
     }
+
+    if (admin) {
+        renderAddButtons(textType, texts);
+    }
 }
 
 async function fetchTexts(textType) {
@@ -41,14 +45,33 @@ function renderText(text, admin) {
 
     if (admin) {
         const editButton = document.createElement("button");
+        const deleteButton = document.createElement("button");
 
         editButton.textContent = "Rediger";
+        deleteButton.textContent = "Slet";
+        deleteButton.classList.add("cms-button", "cms-delete");
+        editButton.classList.add("cms-button", "cms-edit");
 
         editButton.addEventListener("click", () => {
             enableEditing(title, paragraph, article, editButton, text);
         });
 
+        deleteButton.addEventListener("click", async () => {
+            if (!confirm("Er du sikker på, at du vil slette denne tekst?")) {
+                return;
+            }
+
+            try {
+                await deleteText(text);
+                article.remove();
+            } catch (error) {
+                console.error(error);
+                alert("Kunne ikke slette teksten.");
+            }
+        });
+
         article.append(editButton);
+        article.append(deleteButton);
     }
 
     section.append(article);
@@ -161,4 +184,95 @@ async function updateText(text) {
     }
 
     return await response.json();
+}
+
+async function deleteText(text) {
+    const response = await fetch(
+        `${API_BASE_URL}/api/texts/${text.id}`,
+        {
+            method: "DELETE",
+            credentials: "include"
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to delete text");
+    }
+}
+
+async function createText(text) {
+    const response = await fetch(
+        `${API_BASE_URL}/api/texts`,
+        {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(text)
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to create text");
+    }
+
+    return await response.json();
+}
+
+function renderAddButtons(textType, texts) {
+    const sections = document.querySelectorAll(
+        `[id^="${textType.toLowerCase()}-"]`
+    );
+
+    for (const section of sections) {
+        renderAddButton(section, textType, texts);
+    }
+}
+
+function renderAddButton(section, textType, texts) {
+    const addButton = document.createElement("button");
+
+    addButton.textContent = "+ Tilføj tekst";
+    addButton.classList.add("cms-button", "cms-add");
+
+    addButton.addEventListener("click", async () => {
+        const textSection = section.id.split("-")[1].toUpperCase();
+
+        const sectionTexts = texts.filter(
+            text => text.textSection === textSection
+        );
+
+        const displayOrder = Math.max(
+            0,
+            ...sectionTexts.map(text => text.displayOrder)
+        ) + 1;
+
+        const newText = {
+            title: "Ny overskrift",
+            text: "Ny tekst",
+            textType: textType,
+            textSection: textSection,
+            displayOrder: displayOrder
+        };
+
+        try {
+            addButton.disabled = true;
+
+            const savedText = await createText(newText);
+
+            texts.push(savedText);
+
+            renderText(savedText, true);
+
+            section.append(addButton);
+        } catch (error) {
+            console.error(error);
+            alert("Kunne ikke oprette teksten.");
+        } finally {
+            addButton.disabled = false;
+        }
+    });
+
+    section.append(addButton);
 }
