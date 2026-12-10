@@ -1,0 +1,53 @@
+.front-hero {
+    min-height: 100vh;
+
+    background-image:
+            linear-gradient(
+                    rgba(0, 0, 0, 0.4),
+                    rgba(0, 0, 0, 0.4)
+            ),
+            url("/image/Kronborg-Orchestra.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    color: white;
+    padding: 2rem;
+}
+
+.front-hero-content {
+    max-width: 800px;
+}
+
+.front-hero h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    margin-bottom: 1rem;
+}
+
+.front-hero p {
+    font-size: 1.2rem;
+}
+
+.front-hero .button {
+    background-color: var(--primary-color);
+    color: white;
+    margin-top: 1rem;
+}
+
+.front-hero .button:hover {
+    background-color: var(--accent-color);
+    color: var(--text-color);
+}
+
+#site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+}

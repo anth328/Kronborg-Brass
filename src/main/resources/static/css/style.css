@@ -39,11 +39,118 @@ h3 {
 p {
     margin-bottom: var(--spacing);
 }
-header {
+/* HEADER */
+#site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background-color: transparent;
+    transition: background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+#site-header.scrolled {
     background-color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#site-header .logo,
+#site-header .nav-links a {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    transition: text-shadow 0.3s ease;
+}
+
+#site-header.scrolled .logo,
+#site-header.scrolled .nav-links a {
+    text-shadow: none;
+}
+
+/* Navigation dropdown */
+
+.nav-dropdown {
+    position: relative;
+}
+
+.dropdown-trigger {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.dropdown-trigger i {
+    font-size: 0.7rem;
+    transition: transform 0.2s ease;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+
+    min-width: 200px;
+    list-style: none;
+
+    background-color: var(--primary-color);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+
+    transition: opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s ease;
+}
+
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nav-dropdown:hover .dropdown-trigger i,
+.nav-dropdown:focus-within .dropdown-trigger i {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 0.85rem 1.2rem;
+    color: white;
+    white-space: nowrap;
+}
+
+.dropdown-menu a:hover {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+#site-header .dropdown-trigger {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+#site-header.scrolled .dropdown-trigger,
+#site-header .dropdown-menu a {
+    text-shadow: none;
+}
+
+header {
+    background-color: transparent;
     color: #fff;
     padding: var(--spacing);
 }
+
+/* FOOTER */
 footer {
     background-color: var(--primary-color);
     color: #fff;

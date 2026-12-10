@@ -12,8 +12,10 @@ async function loadPartial(selector, url) {
 async function showMemberLink() {
   const response = await fetch("/me");
   if (!response.ok) return;
-  const link = document.getElementById("member-link");
-  if (link) link.hidden = false;
+  const memberlink = document.getElementById("member-link");
+  const adminLink = document.getElementById("admin-link");
+  if (memberlink) memberlink.hidden = false;
+  if (adminLink) adminLink.hidden = false;
 }
 
 async function loadLayout() {
@@ -29,5 +31,16 @@ async function loadLayout() {
     await initAuthLink();
   }
 }
+
+function updateHeader() {
+  const header = document.getElementById("site-header");
+
+  if (!header) return;
+
+  header.classList.toggle("scrolled", window.scrollY > 50);
+}
+
+window.addEventListener("scroll", updateHeader);
+updateHeader();
 
 loadLayout();
