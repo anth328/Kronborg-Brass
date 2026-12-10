@@ -1,15 +1,16 @@
 package ek.dk.kronborgbrass.config;
 
-import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.http.HttpMethod;
 
-import java.io.IOException;
+import jakarta.servlet.http.HttpServletResponse;
 
 @Configuration
 public class SecurityConfig {
@@ -26,6 +27,11 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/concerts").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/concerts").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/concerts/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/concerts/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/media").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/media/**").hasRole("ADMIN")
                         .requestMatchers("/api/concerts/rehearsals/**").authenticated()
                         .requestMatchers("/user/**").authenticated()
                         .requestMatchers("/me").authenticated()
