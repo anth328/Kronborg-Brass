@@ -51,3 +51,24 @@
     left: 0;
     width: 100%;
 }
+
+.front-introduction {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.front-introduction h2 {
+    color: var(--primary-color);
+    font-size: 2rem;
+}
+
+.front-introduction p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.front-introduction article {
+    margin-bottom: 2rem;
+}

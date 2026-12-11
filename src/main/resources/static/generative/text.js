@@ -113,6 +113,8 @@ function enableEditing(title, paragraph, article, editButton, text) {
 
     saveButton.textContent = "Gem";
     cancelButton.textContent = "Annuller";
+    saveButton.classList.add("cms-button", "cms-save");
+    cancelButton.classList.add("cms-button", "cms-cancel");
 
     saveButton.addEventListener("click", async () => {
         const updatedText = {
