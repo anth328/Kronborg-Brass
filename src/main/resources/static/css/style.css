@@ -3,7 +3,7 @@
     --secondary-color: #2ecc71;
     --accent-color: #e6b2da;
     --text-color: #333;
-    --background-color: #fff6df;
+    --background-color: #faf9f6;
     --spacing: 1rem;
 }
 * {
@@ -565,6 +565,21 @@ main {
 }
 
 #loginSection .button {
+    font-size: 1.125rem;
+    font-weight: bold;
+}
+
+/* Admin page */
+.admin-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 420px;
+    margin-bottom: 2rem;
+}
+
+.admin-links .button,
+#logoutButton {
     font-size: 1.125rem;
     font-weight: bold;
 }

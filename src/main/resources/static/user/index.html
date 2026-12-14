@@ -4,15 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Medlemsside</title>
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
 <body>
+    <div id="site-header"></div>
+    <main class="container">
 <h1>Medlemsside</h1>
 <p id="velkomst"></p>
 <p>Her kommer orkestrets interne informationer</p>
-<button id="logoutButton" type="button">Log ud</button>
+<button id="logoutButton" type="button" class="button">Log ud</button>
 
-<script src="/auth.js"></script>
-<script>initProtectedPage();</script>
-</body>
+    </main>
+    
+    <div id="site-footer"></div>
+
+    <script src="/auth.js"></script>
+    <script src="/generative/layout.js"></script>
+    <script>
+      initProtectedPage();
+    </script>
+  </body>
 </html>
