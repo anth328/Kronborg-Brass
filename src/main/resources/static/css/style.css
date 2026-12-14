@@ -3,7 +3,7 @@
     --secondary-color: #2ecc71;
     --accent-color: #e6b2da;
     --text-color: #333;
-    --background-color: #fff6df;
+    --background-color: #faf9f6;
     --spacing: 1rem;
 }
 * {
@@ -521,4 +521,65 @@ main {
 
 .cms-add:hover {
     background-color: rgba(139, 28, 67, 0.08);
+}
+
+#loginSection {
+    max-width: 420px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+#loginSection[hidden] {
+    display: none;
+}
+
+#loginSection label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 1.125rem;
+    font-weight: bold;
+}
+
+#loginSection input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1.2rem;
+    font-size: 1.125rem;
+    border: 2px solid #999;
+    border-radius: 6px;
+}
+
+#loginSection input:focus {
+    outline: 3px solid var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+#error {
+    color: #b00020;
+    font-size: 1.125rem;
+    min-height: 1.5rem;
+}
+
+#loginSection .button {
+    font-size: 1.125rem;
+    font-weight: bold;
+}
+
+/* Admin page */
+.admin-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 420px;
+    margin-bottom: 2rem;
+}
+
+.admin-links .button,
+#logoutButton {
+    font-size: 1.125rem;
+    font-weight: bold;
 }
