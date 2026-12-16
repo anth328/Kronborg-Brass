@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kontakt – Kronborg Brass</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+    <h2>Kontakt os</h2>
+    <p>Skriv til orkestret, så vender vi tilbage hurtigst muligt.</p>
+
+    <form id="contactForm" novalidate>
+        <label for="firstName">Fornavn</label>
+        <input id="firstName" name="firstName" type="text" autocomplete="firstName" required>
+
+        <label for="lastName">Efternavn</label>
+        <input id="lastName" name="lastName" type="text" autocomplete="lastName" required>
+
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="title">Titel</label>
+        <input id="title" name="title" type="text" autocomplete="title" required>
+
+        <label for="message">Besked</label>
+        <textarea id="message" name="message" rows="10" required></textarea>
+
+        <p id="error" role="alert"></p>
+        <button id="sendButton" class="button" type="submit">Send besked</button>
+    </form>
+
+    <p id="confirmation" role="status" hidden>
+        Tak for din besked. Vi har modtaget den og vender tilbage hurtigst muligt.
+    </p>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/auth.js"></script>
+<script src="/generative/layout.js"></script>
+<script src="/contact-form/contact.js"></script>
+</body>
+</html>

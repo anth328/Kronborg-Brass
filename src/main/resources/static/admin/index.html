@@ -1,18 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="da">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Administration</title>
-    <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<h1>Administration</h1>
-<p id="velkomst"></p>
-<p>Her kommer administration af indhold, medier og kalender</p>
-<button id="logoutButton" type="button">Log ud</button>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="site-header"></div>
+    <main class="container">
+      <h1>Administration</h1>
+      <p id="velkomst"></p>
+      <p>Her kommer administration af indhold, medier og kalender</p>
 
-<script src="/auth.js"></script>
-<script>initProtectedPage();</script>
-</body>
+      <nav class="admin-links">
+        <a class="button" href="/admin/inquiries.html">Henvendelser</a>
+        <a class="button" href="/admin/events.html">Begivenheder</a>
+        <a class="button" href="/admin/admin-events.html">Opret begivenhed</a>
+        <a class="button" href="/admin/admin-media.html">Upload billeder</a>
+      </nav>
+
+      <button id="logoutButton" type="button" class="button">Log ud</button>
+    </main>
+    <div id="site-footer"></div>
+
+    <script src="/auth.js"></script>
+    <script src="/generative/layout.js"></script>
+    <script>
+      initProtectedPage();
+    </script>
+  </body>
 </html>
